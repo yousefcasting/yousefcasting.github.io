@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل أسماك الكويت</title>
+<style>
+:root{--bg:#f4f8fb;--card:#fff;--tx:#12303f;--mu:#5b7482;--ac:#0a7ea4;--bd:#d8e4ec;--ok:#1b8a5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--card:#16262f;--tx:#e6f1f6;--mu:#93aab6;--ac:#4cc3e8;--bd:#25404d;--ok:#4cd39a}}
+:root[data-theme="dark"]{--bg:#0e1a22;--card:#16262f;--tx:#e6f1f6;--mu:#93aab6;--ac:#4cc3e8;--bd:#25404d;--ok:#4cd39a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:6px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:99px;font:inherit;font-size:.95rem;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;margin-bottom:12px}
+.cnt{color:var(--mu);font-size:.9rem;margin:0 0 8px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+.nm{font-weight:700;font-size:1.1rem}
+.sm{color:var(--mu);font-size:.85rem}
+.badge{font-size:.75rem;padding:2px 9px;border-radius:99px;background:var(--ok);color:#fff;white-space:nowrap;margin-inline-start:6px}
+.body{padding:0 14px 12px;border-top:1px solid var(--bd)}
+.photo-wrap{margin:12px 0 4px;text-align:center}.fish-photo{width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#eaf1f5}.photo-status{font-size:.82rem;color:var(--mu);margin:4px 0}
+.row{margin:8px 0 0;font-size:.95rem}
+.row b{color:var(--ac)}
+.warn{background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.95rem}
+[hidden]{display:none!important}
+.note{color:var(--mu);font-size:.8rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎣 دليل أسماك الكويت</h1>
+<div class="chips"><button class="chip on" id="t1">🐟 السمك</button><button class="chip" id="t2">📍 الجون</button><button class="chip" id="t3">🧭 الجنوب</button><button class="chip" id="t4">🎣 الطرق</button></div>
+<div id="fishUI"><div class="warn"><b>للهواة:</b> حسب قرار الهيئة المسموح الخيط والسنارة فقط (ما يسمح بالقراقير ولا الشباك)، والسمك الأقل من الطول الأدنى يرجع للبحر. أطوال الحد الأدنى من قرار ٢٢٢ لسنة ٢٠٢٠ وجدول الهيئة وممكن تتعدل.</div><div class="chips" id="chips"></div>
+<input id="q" placeholder="ابحث عن سمكة…">
+<p class="cnt" id="cnt"></p>
+<div id="list"></div></div>
+<div id="sUI" hidden><div id="south"></div></div>
+<div id="mUI" hidden><div id="methods"></div></div>
+<div id="jonUI" hidden><div class="warn"><b>تنبيه:</b> الصيد داخل الجون عليه قرارات من الهيئة العامة للزراعة والثروة السمكية. مثلاً سُمح بصيد الميد بالجون بقرار ١٨٦٠ لسنة ٢٠٢٥ بمنطقة محددة وبشروط، ومنع بقية مناطقه المحظورة. اسأل الهيئة قبل لا تطلع.</div><div id="spots"></div></div>
+<div class="warn"><b>📚 القائمة العلمية الموسّعة:</b> قاعدة FishBase تسجل 517 نوعاً بحرياً موجوداً حالياً في الكويت، وتشمل أسماكاً صغيرة وشعابية وعميقة وأسماكاً غير متداولة بأسماء السوق. مو كل نوع له اسم كويتي شعبي أو معلومات صيد محلية موثقة. <a href="https://www.fishbase.se/Country/CountryChecklist.php?c_code=414&showAll=yes&vhabitat=saltwater" target="_blank" rel="noopener">افتح القائمة العلمية الكاملة (517 نوعاً)</a>. <br><span class="sm">أضفت أيضاً أسماء محلية إضافية من مراجع الأنواع التجارية، وتركت الموسم والطُعم غير محددين إذا ما توفر مصدر واضح.</span></div>
+<p class="note">القائمة تجمع الأنواع التجارية الشائعة والأسماء المحلية والأنواع العلمية المسجلة للكويت، ومنها أنواع نادرة أو غير متداولة في السوق. الأسماء العربية لبعض الأنواع وصفية وليست أسماء سوق كويتية معتمدة. القائمة تجمع الأنواع التجارية الشائعة والأسماء المحلية الواردة في دليل «أسماك دولة الكويت» الصادر عن هيئة البيئة وIUCN (2022)، وليست حصرًا علميًا لكل أنواع الأسماك. توجد قوائم علمية أوسع؛ فقاعدة FishBase تسجل مئات الأنواع البحرية المبلّغ عنها للكويت، وبعضها نادر أو غير شائع أو يحتاج تدقيقًا. صور الأنواع تُحمّل من Wikimedia Commons عند فتح بطاقة السمكة، لذلك يلزم اتصال بالإنترنت. المواسم والمعلومات المحلية قد تختلف حسب السنة والمنطقة؛ تحقق من قرارات الجهات الرسمية قبل الصيد.</p>
+<p class="note">المصادر: <a href="https://epa.gov.kw/Portals/0/pdf/FishesOf%20theKuwait.pdf" target="_blank" rel="noopener">دليل أسماك دولة الكويت – هيئة البيئة وIUCN (2022)</a> · <a href="https://www.fishbase.se/Country/CountryCheckList.php?c_code=414&vhabitat=saltwater" target="_blank" rel="noopener">FishBase – قائمة الأسماك البحرية المسجلة للكويت</a> · <a href="https://epa.gov.kw/Portals/0/pdf/TheStateOfBiodiversityKuwait.pdf" target="_blank" rel="noopener">تقرير حالة التنوع الحيوي في الكويت – ملحق الأسماك</a>.</p>
+</main>
+<script>
+
+const scientificNames={
+"الهامور":"Epinephelus coioides","الزبيدي":"Pampus argenteus","النويبي":"Otolithes ruber","الشعم":"Acanthopagrus latus","الشيم":"Eleutheronema tetradactylum","السبيطي":"Sparidentex hasta","النقرور":"Pomadasys kaakan","الشعري":"Lethrinus nebulosus","الباسي":"Nemipterus japonicus","البياح":"Planiliza subviridis","المجوه":"Diplodus kotschyi","الحمرا":"Lutjanus malabaricus","الشماهي":"Protonibea diacanthus","الفسكر":"Acanthopagrus bifasciatus","القرقفان":"Rhabdosargus haffara","الكنعد":"Scomberomorus commerson","الخباط (الخياط)":"Scomberomorus guttatus","الحلواي (حلوايوة)":"Parastromateus niger","الينم":"Plectorhinchus sordidus","السكن":"Rachycentron canadum","الميد":"Planiliza klunzingeri","الصبور":"Tenualosa ilisha","العندق":"Argyrops spinifer"};
+
+const months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const fish=[
+{n:"الهامور",e:"Hamour",sl:"سبتمبر وأكتوبر (أفضله أكتوبر وفيه حبل ودهن). التكاثر: مارس–أغسطس",s:[9,10],m:"قراقير، خيط، شباك",t:"الصغير يسمى بالول (أقل من حوالي ٣ كلغ). الركسة من أماكنه المعروفة. تأثر بالصيد الجائر."},
+{n:"الزبيدي",e:"Zubaidi",sl:"نوفمبر–يناير. التكاثر: مارس–أول يونيو",s:[11,12,1],m:"شباك خيشومية",t:"يعيش بالقيعان الطينية ويتغذى على العوالق. يكون ألذ قبل ما يبيض."},
+{n:"النويبي",e:"Nuwaibi",sl:"مايو–أغسطس حسب أغلب المصادر (مصدر واحد قال سبتمبر–أكتوبر). التكاثر: ديسمبر–أبريل",s:[5,6,7,8],m:"خيط، شباك، قراقير، حظور",b:"الميد والربيان",t:"له ٣–٤ أنياب بارزة. يتواجد بالمياه الساحلية وبالشمال (الدفان، عوهة، الحيشان)."},
+{n:"الشعم",e:"Shaam",sl:"نوفمبر–يونيو، وأفضل وقت له الشتاء من نوفمبر",s:[11,12,1,2,3,4,5,6],b:"الزورية أو صلاخة ميد أو ربيان",t:"أول الموسم يظهر قرب عوهة، وإذا قل الصيد هناك يظهر بالدفان. بالصيف الشعم الأزرق يتواجد بالأماكن الصخرية الضحلة."},
+{n:"الشيم",e:"Sheem",sl:"يونيو–أغسطس (يبدأ يظهر بعد أبريل ويكثر يونيو ويوليو). التكاثر: مارس–أول يونيو",s:[6,7,8],m:"قراقير، خيط، شباك، حظور",b:"الزورية",t:"يبدأ أبريل بعوهة، ويكثر مايو–يونيو بالدردور. الحداقة يصيدونه بالخيط."},
+{n:"السبيطي",e:"Sobaity",sl:"يونيو–أغسطس حسب أغلب المصادر (مصدر قال أكتوبر–نوفمبر)",s:[6,7,8],m:"خيط، تشخيط، لفاح، جق (الجق صيده قليل لأن أماكنه ضحلة وصخرية)",b:"من نفس مرعاه: الزوري، السلس، اليوافة، مصران الدجاج، أو الميد إذا المرعى ميد",t:"من أحب السمج عند الكويتيين وكمياته قلّت. أماكنه: الحيشان، عوهة، الفنطاس، والزور."},
+{n:"النقرور",e:"Nagrour",sl:"سبتمبر–أكتوبر حسب أغلب المصادر (صياد قال مارس–أبريل). التكاثر: أواخر يونيو–أغسطس",s:[9,10],b:"الخثاق",t:"مهدد بالانقراض. الصغير يسمى طريجعي والكبير أبو حدبة. أماكنه: الفنطاس، كبر، عوهة."},
+{n:"الشعري",e:"Shaari",sl:"سبتمبر–أول أكتوبر. التكاثر: مارس–أغسطس",s:[9,10],m:"قراقير، خيط، شباك، سالية، الدرية والميرور",b:"الخثاق أو الميد",t:"يتواجد قرب المرجان والقيعان العشبية وحول الجزر."},
+{n:"الباسي",e:"Bassi",sl:"سبتمبر–أول أكتوبر. التكاثر: مارس–أغسطس",s:[9,10],m:"قراقير، خيط، شباك، سالية",t:"أحمر مائل للوردي، يصل ٣٢ سم، ويعيش بالقيعان الطينية والرملية."},
+{n:"البياح",e:"Bayyah",sl:"سبتمبر–أول أكتوبر. التكاثر: منتصف مارس–أغسطس",s:[9,10],t:"يتغذى على العوالق ويتواجد بأسراب."},
+{n:"المجوه",e:"Majwah",sl:"مايو–يوليو",s:[5,6,7],t:"صغير (حتى ٢٥ سم) قرب الشعاب والقيعان الرملية، وبعمق حتى ٨ أمتار."},
+{n:"الحمرا",e:"Hamra",sl:"ما لقيت موسم صيد موثق. التكاثر: مارس–أغسطس",s:[],m:"شباك، خيط، قراقير",t:"منتشر بالقيعان الرملية وحدود الشعاب، ويوصل لحدود ١٠٠ سم، أحمر وبأطراف زعانفه بقع سوداء."},
+{n:"الشماهي",e:"Shamahi",sl:"أغسطس (حسب حداق)",s:[8],m:"خيط، وبعد الجق واللفاح",b:"الربيان",t:"أماكنه: بالشمال الركسة والدفان والدردور وعوهة والصبية، وبالجنوب قاروه وأم المرادم وقطعة عريفجان والأقواع والأرياق."},
+{n:"الفسكر",e:"Fasker (بنت النوخذة)",sl:"بالصيف يكثر صيده حسب حداقة. وفترة العقارب (١٠ فبراير–٧ مارس) تبدأ فيها صيد الفسكر والعندق",s:[2,3,6,7,8],m:"خيط (نفس خيط الشعم، ٣٥–٤٠ علاق)",b:"ربيان، شريب، خثاق",t:"ألوانه حلوة وطعمه ممتاز مشوي. مكانه بالمحادق الجنوبية (مو الجون): أمديرة، صخرة تايلور، كبر، قاروه، أم المرادم، الأرياق، قطعة بنية. الفجر يكثر صيده."},
+{n:"القرقفان",e:"Qarqafan",sl:"ما لقيت موسم موثق",s:[],t:"فضي لامع، ويُقارن بالشعري بالسوق وأحسن مشوي. حداق قال إذا بدأ القرقفان يضرب فتوقع سمج كبيرة بعده، خصوصاً إذا جرة المية خفيفة. ما لقيت له مكان أو طعم محدد."},
+{n:"العنفوز",e:"Anfooz",sl:"ما لقيت موسم موثق",s:[],t:"يُباع ويُقدم مشوي فقط حسب مصادر عامة عن الخليج، جلده خشن وطعمه جيد. ما لقيت له مكان أو طعم أو طريقة صيد بالكويت، فما أكتب لك شي غير مؤكد."},
+{n:"الكنعد",e:"Kanaad (چنعدة)",sl:"كل ما برد الجو تكثر ويزيد حجمها (حسب حداق)",s:[],m:"تشخيط (ميرور أو طعم حي)، جق، لفاح (إذا كانت طافحة فوق)، وخيط تقليدي",b:"الدويلمي (للخيط والتشخيط بالطعم الحي) أو الجشة",t:"قوية وعنيدة. تكثر بالجنوب، وبالشمال بالدوحة. قلّ عددها مؤخراً. سرعة الطراد للتشخيط ١٠–١٢ كم/س."},
+{n:"العندق",e:"Andaq",sl:"يكثر بالربيع. فترة العقارب (١٠ فبراير–٧ مارس) تبدأ فيها صيده. التكاثر: منتصف مارس–أغسطس",s:[2,3,4,5],t:"سمك استوائي يتغذى على اللافقاريات، وطعمه ممتاز مشوي أو فيليه. ذكر حداق إنه شبه انقرض بسبب الصيد الجائر."},
+{n:"النهاش",e:"Nahhash",sl:"ما لقيت موسم موثق",s:[],t:"من أماكنه أم المرادم وقاروه حسب حداق. ذكر حداق إنه شبه انقرض بسبب الصيد الجائر."},
+{n:"البطان",e:"Batan",sl:"ما لقيت معلومات عنه غير حد الطول",s:[],t:"مذكور بقرار الهيئة كنوع يُنظم صيده، وما لقيت له موسم أو مكان أو طعم."},
+{n:"الخباط (الخياط)",e:"Khabbat",sl:"موسم الصيد غير موثق. التكاثر: مارس–أغسطس",s:[],m:"خيط، شباك، حظور",t:"ذكرته الهيئة بجدول الحد الأدنى لطول الأسماك (٣٥ سم)."},
+{n:"الحلواي (حلوايوة)",e:"Halwai",sl:"ما لقيت موسم موثق",s:[],t:"شبيه بالزبيدي والناس تخلط بينهم حسب الهيئة."},
+{n:"الينم",e:"Yanam",sl:"ما لقيت معلومات عنه غير حد الطول",s:[],t:"مذكور بقرار الهيئة كنوع يُنظم صيده (٣٢ سم)، وما لقيت له موسم أو مكان أو طعم."},
+{n:"السكن",e:"Cobia",sl:"ما لقيت موسم موثق",s:[],m:"الدرية والميرور",b:"الميد والخثاق",t:"يكثر حول الجزر والمياه المفتوحة."},
+{n:"الميد",e:"Mid",sl:"الصيف (وقت وفرته بالسوق)",s:[6,7,8],t:"يرعى بالصيف قرب السواحل وجون الكويت. صيده بالجون كان ممنوع ٢٥ سنة وسُمح فيه بشروط (شوف قسم الجون)."},
+{n:"الصبور",e:"Sobour",sl:"أغسطس (حسب مقال قديم). التكاثر: فبراير–أبريل",s:[8],t:"ما لقيت معلومة موثقة عن طريقة صيده."}
+,{n:"الفرش",e:"Fersh",sl:"موسم غير موثق",s:[],t:"اسم محلي وارد ضمن قائمة الأنواع التجارية في الكويت. الاسم العلمي المذكور في مرجع KISR: Plectorhinchus pictus."}
+,{n:"الخوفعة",e:"Khofaah",sl:"موسم غير موثق",s:[],t:"اسم محلي وارد في مراجع أسماك الكويت. الاسم العلمي: Pseudorhombus arsius."}
+,{n:"الوهر",e:"Wahar",sl:"موسم غير موثق",s:[],t:"اسم محلي وارد في قائمة الأنواع التجارية. الاسم العلمي: Platycephalus indicus."}
+,{n:"لسان الثور",e:"Lisan Al-Thawr",sl:"موسم غير موثق",s:[],t:"اسم عربي وارد في قائمة الأنواع البحرية، ويقابل مجموعة أسماك اللسان. لا تتوفر هنا تفاصيل محلية مؤكدة عن موسمه أو طعمه."}
+,{n:"الحمام",e:"Hammam (Seriolina nigrofasciata)",sl:"موسم غير موثق",s:[],t:"ورد باسم Hammam في قائمة الأنواع الرئيسية بالكويت، والاسم العلمي المذكور هو Seriolina nigrofasciata."}
+,{n:"البُرتام",e:"Burtam (Grouper)",sl:"موسم غير موثق",s:[],t:"اسم محلي ورد في دراسة عن الأنواع الرئيسية في الكويت، ووُصف بالإنجليزية بأنه Grouper. لم أحدد له اسماً علمياً بعينه لتجنب التخمين."}
+,{n:"القاسور",e:"Kasur (Lizardfish)",sl:"موسم غير موثق",s:[],t:"اسم محلي ورد في دراسة عن الأنواع الرئيسية في الكويت، ويقابله Lizardfish. لم أحدد نوعاً علمياً واحداً لأن الاسم قد يشمل أكثر من نوع."}
+
+
+,{n:"الحمام",e:"Hamam",sl:"موسمه غير محدد في الدليل",s:[],t:"الاسم المحلي الوارد في دليل هيئة البيئة، وهو Orangespotted trevally." ,sci:"Carangoides bajad",photo:"Carangoides bajad"}
+,{n:"الطلح",e:"Talah",sl:"موسمه غير محدد في الدليل",s:[],t:"Pompano؛ الاسم المحلي المذكور في دليل هيئة البيئة." ,sci:"Trachinotus mookalee",photo:"Trachinotus mookalee"}
+,{n:"الحف",e:"Hiff",sl:"موسمه غير محدد في الدليل",s:[],t:"سمكة Whitefin wolf-herring؛ الاسم المحلي حف حسب دليل هيئة البيئة.",sci:"Chirocentrus nudus",photo:"Chirocentrus nudus"}
+,{n:"لسان الثور",e:"Elsan elthour",sl:"موسمه غير محدد في الدليل",s:[],t:"سمكة مفلطحة؛ الاسم المحلي لسان الثور في دليل هيئة البيئة.",sci:"Cynoglossus arel",photo:"Cynoglossus arel"}
+,{n:"اليمام",e:"Yimyam",sl:"موسمه غير محدد في الدليل",s:[],t:"Striped piggy؛ الاسم المحلي يمام حسب دليل هيئة البيئة.",sci:"Pomadasys stridens",photo:"Pomadasys stridens"}
+,{n:"النيسرة",e:"Naysarah",sl:"موسمها غير محدد في الدليل",s:[],t:"Dory snapper؛ الاسم المحلي نيسرة حسب دليل هيئة البيئة.",sci:"Lutjanus fulviflamma",photo:"Lutjanus fulviflamma"}
+,{n:"الإبزيمي",e:"Ebzaimy",sl:"موسمه غير محدد في الدليل",s:[],t:"Blackstreaked monocle bream؛ الاسم المحلي إبزيمي حسب دليل هيئة البيئة.",sci:"Scolopsis taeniata",photo:"Scolopsis taeniata"}
+,{n:"الخفعة",e:"Khofa'a",sl:"موسمها غير محدد في الدليل",s:[],t:"سمكة مفلطحة Largetooth flounder؛ الاسم المحلي خفعة في دليل هيئة البيئة.",sci:"Pseudorhombus arsius",photo:"Pseudorhombus arsius"}
+,{n:"الوهرة",e:"Wahara",sl:"موسمها غير محدد في الدليل",s:[],t:"Bartail flathead؛ الاسم المحلي وهرة حسب دليل هيئة البيئة.",sci:"Platycephalus indicus",photo:"Platycephalus indicus"}
+,{n:"العريان / الغزال",e:"Aryan / Ghazal",sl:"موسمه غير محدد في الدليل",s:[],t:"Blackspot threadfin؛ ورد الاسمان المحليان في دليل هيئة البيئة.",sci:"Polydactylus sextarius",photo:"Polydactylus sextarius"}
+,{n:"الشق",e:"Shanag",sl:"موسمه غير محدد في الدليل",s:[],t:"Spotted scat؛ الاسم المحلي شق حسب دليل هيئة البيئة.",sci:"Scatophagus argus",photo:"Scatophagus argus"}
+,{n:"الجيليج",e:"Jilajiel",sl:"موسمه غير محدد في الدليل",s:[],t:"Bigeye croaker / Greyfin croaker؛ الاسم المحلي جيليج حسب دليل هيئة البيئة.",sci:"Pennahia anea",photo:"Pennahia anea"}
+,{n:"الخضرة",e:"Khadra",sl:"موسمها غير محدد في الدليل",s:[],t:"Indian mackerel؛ الاسم المحلي خضرة في دليل هيئة البيئة.",sci:"Rastrelliger kanagurta",photo:"Rastrelliger kanagurta"}
+,{n:"الشينو",e:"Ishnaio",sl:"موسمه غير محدد في الدليل",s:[],t:"Yellowfin hind؛ الاسم المحلي شينو حسب دليل هيئة البيئة.",sci:"Cephalopholis hemistiktos",photo:"Cephalopholis hemistiktos"}
+,{n:"البرطام",e:"Birtaam",sl:"موسمه غير محدد في الدليل",s:[],t:"نوع من الهامور (Spinycheek grouper)؛ ورد الاسم المحلي برطام في دليل هيئة البيئة.",sci:"Epinephelus diacanthus",photo:"Epinephelus diacanthus"}
+,{n:"القطو",e:"Gatu",sl:"موسمه غير محدد في الدليل",s:[],t:"Smallscaled grouper؛ الاسم المحلي قطو حسب دليل هيئة البيئة.",sci:"Epinephelus polylepis",photo:"Epinephelus polylepis"}
+,{n:"الصافي",e:"Safi",sl:"موسمه غير محدد في الدليل",s:[],t:"White-spotted spinefoot؛ الاسم المحلي صافي حسب دليل هيئة البيئة.",sci:"Siganus canaliculatus",photo:"Siganus canaliculatus"}
+,{n:"الهاسوم",e:"Hasoom",sl:"موسمه غير محدد في الدليل",s:[],t:"Silver sillago؛ الاسم المحلي هاسوم حسب دليل هيئة البيئة.",sci:"Sillago sihama",photo:"Sillago sihama"}
+,{n:"المزلقان",e:"Mizlegan",sl:"موسمه غير محدد في الدليل",s:[],t:"Oriental sole؛ الاسم المحلي مزلقان حسب دليل هيئة البيئة.",sci:"Brachirus orientalis",photo:"Brachirus orientalis"}
+,{n:"الكاسور",e:"Kasoor",sl:"موسمه غير محدد في الدليل",s:[],t:"Greater lizardfish؛ الاسم المحلي كاسور حسب دليل هيئة البيئة.",sci:"Saurida tumbil",photo:"Saurida tumbil"}
+,{n:"الدويلمي",e:"Duwailmi",sl:"موسمه غير محدد في الدليل",s:[],t:"Sawtooth barracuda؛ الاسم المحلي دويلمي حسب دليل هيئة البيئة.",sci:"Sphyraena putnamae",photo:"Sphyraena putnamae"}
+,{n:"الفرش",e:"Fersh",sl:"موسمه غير محدد في الدليل",s:[],t:"Trout sweetlips؛ مذكور ضمن الأسماك التجارية الرئيسية في مياه الكويت.",sci:"Plectorhinchus pictus",photo:"Plectorhinchus pictus"}
+,{n:"قرش السجاد العربي",e:"Arabian Carpetshark",sl:"غير محدد",s:[],sci:"Chiloscyllium arabicum",photo:"Chiloscyllium arabicum",t:"نوع من القروش مسجل ضمن قائمة الأسماك التي سُجلت في الكويت. ليس اسماً متداولاً في سوق السمك المحلي."}
+,{n:"قرش الخيزران الرمادي",e:"Grey Bambooshark",sl:"غير محدد",s:[],sci:"Chiloscyllium griseum",photo:"Chiloscyllium griseum",t:"قرش صغير من مجموعة قروش الخيزران، ورد ضمن قائمة الأنواع المسجلة للكويت."}
+,{n:"قرش الممرضة",e:"Tawny Nurse Shark",sl:"غير محدد",s:[],sci:"Nebrius ferrugineus",photo:"Nebrius ferrugineus",t:"نوع من القروش القاعية، مسجل في قائمة التنوع الحيوي للأسماك في الكويت."}
+,{n:"قرش الحوت",e:"Whale Shark",sl:"غير محدد",s:[],sci:"Rhincodon typus",photo:"Rhincodon typus",t:"أكبر أنواع الأسماك المعروفة، ويتغذى بترشيح الكائنات الصغيرة من الماء. مسجل ضمن قائمة الأنواع المرصودة للكويت."}
+,{n:"قرش الحمار الوحشي",e:"Zebra Shark",sl:"غير محدد",s:[],sci:"Stegostoma fasciatum",photo:"Stegostoma fasciatum",t:"قرش قاعي ذو نقوش مميزة، ورد اسمه في قائمة الأسماك المسجلة للكويت."}
+,{n:"كلب البحر العربي",e:"Arabian Smoothhound",sl:"غير محدد",s:[],sci:"Mustelus mosis",photo:"Mustelus mosis",t:"نوع من القروش ينتمي إلى فصيلة كلب البحر، مسجل في قائمة الأنواع الكويتية."}
+,{n:"قرش الطرف الأسود",e:"Blacktip Reef Shark",sl:"غير محدد",s:[],sci:"Carcharhinus melanopterus",photo:"Carcharhinus melanopterus",t:"يُعرف بأطراف زعانفه الداكنة، وهو من الأنواع المذكورة في سجل أسماك الكويت."}
+,{n:"قرش الرمل",e:"Sandbar Shark",sl:"غير محدد",s:[],sci:"Carcharhinus plumbeus",photo:"Carcharhinus plumbeus",t:"قرش ساحلي كبير نسبياً، مدرج ضمن قائمة الأسماك المسجلة للكويت."}
+,{n:"قرش الذيل المنقط",e:"Spot-tail Shark",sl:"غير محدد",s:[],sci:"Carcharhinus sorrah",photo:"Carcharhinus sorrah",t:"قرش يتميز ببقعة قرب طرف الزعنفة الذيلية، ومذكور في سجل الأنواع للكويت."}
+,{n:"قرش النمر",e:"Tiger Shark",sl:"غير محدد",s:[],sci:"Galeocerdo cuvier",photo:"Galeocerdo cuvier",t:"قرش كبير معروف بخطوطه الجانبية التي تظهر بوضوح في بعض مراحل العمر. مسجل في قائمة التنوع الحيوي للكويت."}
+,{n:"قرش الحليب",e:"Milk Shark",sl:"غير محدد",s:[],sci:"Rhizoprionodon acutus",photo:"Rhizoprionodon acutus",t:"نوع من القروش الساحلية، مدرج ضمن قائمة الأنواع المسجلة في الكويت."}
+,{n:"قرش الأنف الحاد الرمادي",e:"Grey Sharpnose Shark",sl:"غير محدد",s:[],sci:"Rhizoprionodon oligolinx",photo:"Rhizoprionodon oligolinx",t:"قرش صغير من القروش الساحلية، ورد ضمن سجل الأسماك الكويتية."}
+,{n:"قرش الأنف المجرفي",e:"Spadenose Shark",sl:"غير محدد",s:[],sci:"Scoliodon laticaudus",photo:"Scoliodon laticaudus",t:"قرش صغير ذو مقدمة رأس عريضة ومسطحة نسبياً، مسجل في قائمة الأنواع للكويت."}
+,{n:"قرش المطرقة الكبير",e:"Great Hammerhead",sl:"غير محدد",s:[],sci:"Sphyrna mokarran",photo:"Sphyrna mokarran",t:"من أكبر أنواع أسماك المطرقة، ومدرج في قائمة الأسماك التي سُجلت في الكويت."}
+,{n:"قرش النمر الرملي",e:"Sand Tiger Shark",sl:"غير محدد",s:[],sci:"Carcharias taurus",photo:"Carcharias taurus",t:"قرش ذو أسنان بارزة، ورد في سجل التنوع الحيوي للكويت."}
+,{n:"أبو منشار الأخضر",e:"Green Sawfish",sl:"غير محدد",s:[],sci:"Pristis zijsron",photo:"Pristis zijsron",t:"سمكة غضروفية ذات خطم طويل مسنن يشبه المنشار. أُدرجت في قائمة الأنواع المسجلة للكويت."}
+,{n:"الشفنين الكهربائي النمري",e:"Panther Electric Ray",sl:"غير محدد",s:[],sci:"Torpedo panthera",photo:"Torpedo panthera",t:"سمكة غضروفية قاعية من أسماك الراي الكهربائية، مذكورة في سجل الأنواع للكويت."}
+,{n:"الشفنين الكهربائي الرخامي",e:"Marbled Electric Ray",sl:"غير محدد",s:[],sci:"Torpedo sinuspersici",photo:"Torpedo sinuspersici",t:"نوع من أسماك الراي الكهربائية ذات نقوش مرقطة، مسجل ضمن قائمة الكويت."}
+,{n:"سمكة الجيتار عريضة الفم",e:"Bowmouth Guitarfish",sl:"غير محدد",s:[],sci:"Rhina ancylostoma",photo:"Rhina ancylostoma",t:"سمكة غضروفية تجمع في شكلها بين صفات القروش والشفانين، وردت في قائمة الأنواع المسجلة للكويت."}
+,{n:"سمكة الجيتار حادة الأنف",e:"Sharpnose Guitarfish",sl:"غير محدد",s:[],sci:"Rhinobatos granulatus",photo:"Rhinobatos granulatus",t:"سمكة غضروفية قاعية ذات جسم مفلطح، مدرجة ضمن سجل أسماك الكويت."}
+,{n:"سمكة الجراح السوهالية",e:"Sohal Surgeonfish",sl:"غير محدد",s:[],sci:"Acanthurus sohal",photo:"Acanthurus sohal",t:"سمكة شعابية ملونة من فصيلة أسماك الجراح، موجودة ضمن القائمة البحرية للكويت."}
+,{n:"تانغ الذيل الأصفر",e:"Yellowtail Tang",sl:"غير محدد",s:[],sci:"Zebrasoma xanthurum",photo:"Zebrasoma xanthurum",t:"سمكة شعابية ذات ذيل أصفر، مدرجة في قائمة الأسماك البحرية المسجلة للكويت."}
+,{n:"سمكة اللمعة البطنية",e:"Glowbelly",sl:"غير محدد",s:[],sci:"Acropoma japonicum",photo:"Acropoma japonicum",t:"سمكة بحرية صغيرة من أسماك الأعماق نسبياً، مدرجة في قائمة FishBase للكويت."}
+,{n:"سمكة الضفدع المنقطة",e:"Spotfin Frogfish",sl:"غير محدد",s:[],sci:"Abantennarius nummifer",photo:"Abantennarius nummifer",t:"سمكة ضفدع بحرية تستخدم زعنفتها الظهرية المعدلة كطُعم لجذب الفرائس. مسجلة في قائمة الأسماك البحرية للكويت."}
+,{n:"أنثياس تاونسند",e:"Townsend's Anthias",sl:"غير محدد",s:[],sci:"Pseudanthias townsendi",photo:"Pseudanthias townsendi",t:"سمكة شعابية صغيرة ملونة، مدرجة ضمن القائمة البحرية للكويت."}
+,{n:"سمكة الخنزير الهندية الهادئة",e:"Indo-Pacific Boarfish",sl:"غير محدد",s:[],sci:"Antigonia rubescens",photo:"Antigonia rubescens",t:"سمكة جسمها عميق ومضغوط من مجموعة أسماك الخنزير البحرية، مسجلة للكويت."}
+,{n:"سمكة أبو سن",e:"Ocellated Waspfish",sl:"غير محدد",s:[],sci:"Apistus carinatus",photo:"Apistus carinatus",t:"سمكة قاعية ذات أشواك وزعانف صدرية بارزة، وردت في قائمة الأسماك البحرية للكويت."}
+,{n:"سمكة الكاردينال الحمراء",e:"Ruby Cardinalfish",sl:"غير محدد",s:[],sci:"Apogon coccineus",photo:"Apogon coccineus",t:"سمكة صغيرة من أسماك الكاردينال، تعيش قرب القاع والشعاب، ومدرجة في سجل الكويت."}
+,{n:"سمكة العين الهدف",e:"Bullseye Cardinalfish",sl:"غير محدد",s:[],sci:"Apogonichthyoides nigripinnis",photo:"Apogonichthyoides nigripinnis",t:"سمكة صغيرة من فصيلة الكاردينال، معروفة بعلامة داكنة قرب الزعنفة الظهرية."}
+
+,{n:"الضلعة",e:"Queenfish",sl:"مارس حسب مصدر محلي عن الحداقة؛ وقد تختلف وفرتها حسب السنة والمنطقة",s:[3],sci:"Scomberoides commersonnianus",photo:"Scomberoides commersonnianus",m:"الحداق، التشخيط، الجق، اللفاح",t:"سمكة معروفة عند حداقة الكويت، وتُذكر السواحل الجنوبية ضمن أماكن صيدها. الصغيرة تُسمى لحلاح والكبيرة ضلعة في بعض الاستعمالات المحلية. الاسم المحلي والتسمية قد يختلفان بين مناطق الخليج."}
+
+];
+const south=[
+{n:"الأرياق",f:"سكن، حمرا، شماهي، نهاش، نقرور (بالليل)، وفسكر (الفجر)",t:"حسب حداق: فيها كل سمكة تخطر على بالك، وتحتاج معرفة ومايات."},
+{n:"قاروه",f:"شعري عود (بالليل)، شماهي، فسكر",t:"الشعري بالليل بخيط ٦٠ وطعم خثاق. الشماهي يُصاد فيها أغسطس حسب حداق."},
+{n:"صخرة تايلور",f:"فسكر، بالول، قطو، شعري",t:"يفضلونها أول الفجر وقت السجى. الطعم: يوافة أو محاياة."},
+{n:"أم المرادم",f:"فسكر، نهاش، شماهي",t:"من محادق الجنوب المعروفة، وذكروها لصيد الجق واللفاح."},
+{n:"كبر وأقواع كبر",f:"فسكر، بالول، شعري عود، نقرور",t:"النقرور بكبر حسب صياد، وأقواع كبر فيها بالول وشعري عود."},
+{n:"أمديرة",f:"فسكر",t:"من أهم أماكن الفسكر حسب حداق."},
+{n:"قطعة عريفجان",f:"شماهي",t:"ذكرها حداق من أماكن الصيد بالجق واللفاح."},
+{n:"الزور (وطبعانة الزور)",f:"شعري، فسكر، سبيطي، سكن، دويلمي، هامور",t:"الكباريه هناك وتكثر فيها سمج الجنوب. المكان بعيد شوي."}
+];
+const methods=[
+{n:"الخيط (الحداق التقليدي)",t:"طعم طبيعي حي أو ميت وتنزله للقاع. يحتاج خبرة، وبعض السمج، خصوصاً سمج الرق، ما تنصاد إلا بالخيط."},
+{n:"الجق",t:"طعم صناعي من الرصاص أو التنجستن بشكل سمكة صغيرة وملوّن، وعليه ميادير. تنزله تحت القارب مباشرة وتحركه من فوق لتحت. للمياه العميقة مو الرق. يحتاج قصبة قصيرة وخيط حرير (برايد) وليدر."},
+{n:"اللفاح",t:"ترمي الميرور بالسنارة بعيد وتسحبه، وتكرر. يصير من الشاطئ أو من القارب، وأحياناً أحسن من الخيط وأحياناً العكس حسب المكان وعمقه وتضاريس القاع."},
+{n:"التشخيط",t:"تجر الطعم (صناعي أو حي) وراء الطراد. للكنعد سرعة الطراد ١٠–١٢ كم/س، ويصير بالبورد والقفشة أو بطعم حي مثل الدويلمي والجشة."},
+{n:"القراقير",t:"للصيادين المرخصين فقط (الهواة مسموح لهم الخيط والسنارة فقط). قفص سلكي بشكل قبة وله فتحة مثل القمع تدخل منها السمكة وما تقدر تطلع. يُثبّت بقاع البحر بصخرة تقريباً ٥ كلغ ويُربط بحبل."}
+];
+const extra={
+"الينم":{mn:32,d:""},
+"الهامور":{mn:45,d:"يوصل لـ١٥٠ سم تقريباً، لونه بني فاتح وبطنه يميل للأصفر، ويتواجد قرب المناطق المرجانية."},
+"الزبيدي":{mn:20,d:"فتحة الشبكة المقررة للزبيدي ١٤٠ مم (التجاري). يوصل لـ٦٠ سم، جسمه مضغوط ولامع وفيه نقاط على الرأس. يعيش بالقيعان الطينية ويتغذى على العوالق الحيوانية. الحد الأدنى للطول حسب الهيئة (للصيد التجاري)."},
+"النويبي":{mn:27,d:"يوصل لـ٩٠ سم، ويتغذى على الأسماك الصغيرة والرخويات والربيان."},
+"الشعم":{mn:30,d:"يوصل لـ٥٠ سم تقريباً، سمك استوائي مشهور يتواجد بكل المناطق الساحلية، وزعنفته الخلفية الشوكية صفراء. يتغذى على الرخويات والشوكيات والديدان البحرية. التكاثر: مارس–أول يونيو. يُصاد بكل الطرق عند التجار (خيط، شباك، حظور، قراقير)."},
+"الشيم":{mn:45,d:"سمك قاعي كبير، حسب الهيئة يوصل لـ١٨٥ سم، ويتغذى على القشريات والرخويات والأسماك الصغيرة، ويتحمل تغيرات الملوحة والحرارة."},
+"السبيطي":{mn:30,d:"تستزرعه الكويت (مع الهامور والشعوم والبلطي) حسب إحصائية الهيئة."},
+"النقرور":{mn:40,d:"ذكر صياد إن الصغير يسمى طريجعي والكبير أبو حدبة."},
+"الشعري":{mn:30,d:"فضي بلمعة زرقاء وفمه بارز ويتحمل البيئات القاسية. يتغذى على الرخويات والديدان البحرية والأعشاب، يعني لاحم ونباتي. أحد أنواعه (السولي) يوصل لـ٨٠ سم، ومشهور بطعمه وسعره المناسب."},
+"الباسي":{mn:null,d:"أقصى طول ٣٢ سم، يتغذى على القشريات والرخويات والديدان البحرية وبعض الأسماك الصغيرة."},
+"البياح":{mn:14,d:"يتغذى على العوالق والقشريات والرخويات والطحالب. الحد الأدنى للطول حسب الهيئة (للصيد التجاري)."},
+"المجوه":{mn:null,d:""},
+"الحمرا":{mn:40,d:"ذكر صياد إنه شبه انقرض بسبب الصيد الجائر."},
+"الشماهي":{mn:40,d:""},
+"الفسكر":{mn:27,d:""},
+"القرقفان":{mn:25,d:""},
+"الكنعد":{mn:40,d:""},
+"العندق":{mn:25,d:""},
+"النهاش":{mn:35,d:""},
+"البطان":{mn:20,d:""},
+"الخباط (الخياط)":{mn:35,d:"يوصل لـ٧٦ سم، جسمه طويل وفضي وظهره مائل للأزرق وعليه نقط سوداء. يتغذى على أسراب الأسماك الصغيرة والقشريات والحبار. قيمته الاقتصادية كبيرة."}
+};
+const spots=[
+{n:"عوهة (أم الخير)",f:"شيم، شعم، نويبي، شماهي، سبيطي",t:"يسمونها «سوق السمك»، لأن فيها كل أنواع السمج اللي يفضلها الحداقة. الشيم يبدأ فيها أبريل."},
+{n:"الدفان",f:"شعم، نويبي، شماهي",t:"حسب صياد بأغسطس ٢٠٢٦: مراعي السمج بالجون تغيّرت للأفضل وصار الصيد بالدفان."},
+{n:"الدردور",f:"شيم",t:"من أشهر أماكن الشيم. يكثر فيه مايو ويونيو، ويصيدونه بخيوط ٨٠–١٠٠."},
+{n:"الحيشان",f:"شعم، نويبي، سبيطي",t:"ذكره صيادون من أفضل أماكن الجون وقتها."},
+{n:"الرشدان",f:"شعم، نويبي",t:"ذكره صياد ضمن أفضل أماكن الجون."},
+{n:"الركسة (الشمالية والجنوبية)",f:"هامور، شماهي، نويبي، شعم",t:"الهامور بالركسة من أماكنه المعروفة حسب صياد."},
+{n:"الصبية والأقفاص",f:"شيم، شماهي",t:"من أماكن الشيم والشماهي حسب الحداقة."},
+{n:"ماية الحمل وعوارض عوهة",f:"شيم",t:"ذكرت كأماكن شيم."}
+];
+let M=new Date().getMonth()+1;
+function label(a){
+ if(!a.length)return"موسم غير معروف";
+ if(a.length===1)return months[a[0]-1];
+ let st=a.find(x=>!a.includes(x===1?12:x-1)),en=a.find(x=>!a.includes(x===12?1:x+1));
+ return st&&en?months[st-1]+" – "+months[en-1]:a.map(x=>months[x-1]).join("، ");
+}
+const chips=document.getElementById('chips');
+function drawChips(){
+ chips.innerHTML=[0,...months.map((_,i)=>i+1)].map(i=>`<button class="chip${i===M?' on':''}" data-m="${i}">${i?months[i-1]:'الكل'}</button>`).join("");
+ chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{M=+b.dataset.m;drawChips();render()});
+}
+function render(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ let out=fish.filter(f=>!q||f.n.includes(q)||f.e.toLowerCase().includes(q));
+ if(M&&!q)out=out.filter(f=>f.s.includes(M)||!f.s.length);
+ out.sort((a,b)=>(M&&b.s.includes(M))-(M&&a.s.includes(M)));
+ document.getElementById('cnt').textContent=M?`${out.length} سمكة بشهر ${months[M-1]}`:`${out.length} سمكة`;
+ document.getElementById('list').innerHTML=out.length?out.map(f=>`<details><summary><span><span class="nm">${f.n}</span> <span class="sm">${label(f.s)}</span></span>${M&&f.s.includes(M)?'<span class="badge">موسمها الحين</span>':''}</summary><div class="body"><div class="photo-wrap"><img class="fish-photo" alt="صورة ${f.n}" loading="lazy" hidden><p class="photo-status">جاري تحميل صورة السمكة…</p></div><p class="row"><b>الاسم بالإنجليزي:</b> ${f.e}</p>${f.sci||scientificNames[f.n]?`<p class="row"><b>الاسم العلمي:</b> <i>${f.sci||scientificNames[f.n]}</i></p>`:""}<p class="row"><b>الموسم:</b> ${f.sl}</p>${(extra[f.n]||{}).d?`<p class="row"><b>معلومات:</b> ${extra[f.n].d}</p>`:""}${(extra[f.n]||{}).mn?`<p class="row"><b>أقل طول مسموح:</b> ${extra[f.n].mn} سم</p>`:""}${f.m?`<p class="row"><b>طريقة الصيد:</b> ${f.m}</p>`:""}${f.b?`<p class="row"><b>الطعم:</b> ${f.b}</p>`:""}<p class="row"><b>ملاحظة:</b> ${f.t}</p></div></details>`).join(""):'<p class="cnt">ما لقيت شي.</p>';
+}
+
+const photoCache={};
+async function loadFishPhoto(details){
+ const img=details.querySelector('.fish-photo'), status=details.querySelector('.photo-status');
+ if(!img||img.dataset.loaded==='1'||img.dataset.loading==='1')return;
+ const fIndex=Array.from(document.querySelectorAll('#list details')).indexOf(details);
+ const f=fish.filter(x=>{const q=document.getElementById('q').value.trim().toLowerCase();return !q||x.n.includes(q)||x.e.toLowerCase().includes(q)}).filter(x=>!M||x.s.includes(M)||!x.s.length).sort((a,b)=>(M&&b.s.includes(M))-(M&&a.s.includes(M)))[fIndex];
+ if(!f)return;
+ const query=f.photo||f.sci||scientificNames[f.n]||f.e;
+ img.dataset.loading='1';
+ try{
+  let url=photoCache[query];
+  if(!url){
+   const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+query+' fish')+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*';
+   const res=await fetch(api);const data=await res.json();
+   const pages=Object.values(data.query?.pages||{});
+   const best=pages.find(p=>p.imageinfo?.[0]?.thumburl)||pages.find(p=>p.imageinfo?.[0]?.url);
+   url=best?.imageinfo?.[0]?.thumburl||best?.imageinfo?.[0]?.url;
+   if(url)photoCache[query]=url;
+  }
+  if(url){img.src=url;img.hidden=false;status.textContent='صورة من ويكيميديا كومنز';img.dataset.loaded='1';}
+  else status.textContent='ما حصلت صورة مناسبة حالياً.';
+ }catch(e){status.textContent='تعذر تحميل الصورة. تأكد من اتصال الإنترنت.';}
+ finally{delete img.dataset.loading;}
+}
+document.getElementById('list').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open)loadFishPhoto(e.target)},true);
+
+document.getElementById('spots').innerHTML=spots.map(x=>`<details><summary><span class="nm">${x.n}</span></summary><div class="body"><p class="row"><b>السمك:</b> ${x.f}</p><p class="row"><b>ملاحظة:</b> ${x.t}</p></div></details>`).join("");
+const cards=(arr,k)=>arr.map(x=>`<details><summary><span class="nm">${x.n}</span></summary><div class="body">${x.f?`<p class="row"><b>السمك:</b> ${x.f}</p>`:""}<p class="row">${x.f?'<b>ملاحظة:</b> ':''}${x.t}</p></div></details>`).join("");
+document.getElementById('south').innerHTML=cards(south);document.getElementById('methods').innerHTML=cards(methods);
+const ids=['fishUI','jonUI','sUI','mUI'];
+function tab(i){ids.forEach((d,k)=>{document.getElementById(d).hidden=k!==i;document.getElementById('t'+(k+1)).className='chip'+(k===i?' on':'')})}
+[0,1,2,3].forEach(i=>document.getElementById('t'+(i+1)).onclick=()=>tab(i));
+document.getElementById('q').oninput=render;
+drawChips();render();
+</script>
+</body>
+</html>
